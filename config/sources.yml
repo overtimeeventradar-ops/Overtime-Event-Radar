@@ -1,0 +1,76 @@
+# Add/remove sources here. Use official calendars/RSS/public pages where possible.
+# type: webpage | rss | ics | facebook_public
+# facebook_public is best-effort only; Meta often blocks automated fetching. Use official API or manual posts where required.
+
+local_sources:
+  - name: Battle Mountain Chamber Calendar
+    type: webpage
+    url: https://www.battlemountainchamber.com/calendar
+    tags: [local, chamber, community]
+  - name: Lander County Calendar
+    type: webpage
+    url: https://www.landercountynv.org/calendar.php
+    tags: [local, county, civic]
+  - name: Lander County Tourism Events
+    type: webpage
+    url: https://landercountytourism.com/events
+    tags: [local, tourism, community]
+  - name: Battle Mountain Raceway
+    type: webpage
+    url: https://www.battlemountainraceway.org/
+    tags: [local, raceway, sports]
+  - name: Lander County School Community Calendar
+    type: webpage
+    url: https://www.lander.k12.nv.us/community
+    tags: [local, school, family]
+  - name: Battle Mountain High School Calendar
+    type: webpage
+    url: https://bmhs.lander.k12.nv.us/about/calendar
+    tags: [local, school, sports]
+  - name: Battle Mountain Chamber Facebook Public Page
+    type: facebook_public
+    url: https://www.facebook.com/BMCHAMBER/
+    tags: [local, facebook, chamber]
+
+major_sports_sources:
+  - name: UFC Official Events
+    type: webpage
+    url: https://www.ufc.com/events
+    tags: [ufc, fight, ppv]
+  - name: ESPN UFC Schedule
+    type: webpage
+    url: https://www.espn.com/mma/schedule/_/league/ufc
+    tags: [ufc, fight]
+  - name: ESPN Boxing Schedule
+    type: webpage
+    url: https://www.espn.com/boxing/schedule
+    tags: [boxing, fight]
+  - name: ESPN MLB Schedule
+    type: webpage
+    url: https://www.espn.com/mlb/schedule
+    tags: [mlb, sports]
+  - name: ESPN NFL Schedule
+    type: webpage
+    url: https://www.espn.com/nfl/schedule
+    tags: [nfl, sports]
+
+competitor_sources:
+  # Replace/add exact local competitor URLs you want watched.
+  - name: Owl Club / local competitor search
+    type: webpage
+    url: https://www.google.com/search?q=Battle+Mountain+NV+bar+restaurant+events
+    tags: [competitor]
+  - name: The Colt / local competitor search
+    type: webpage
+    url: https://www.google.com/search?q=Battle+Mountain+NV+restaurant+live+music+specials
+    tags: [competitor]
+
+influencer_sources:
+  - name: Battle Mountain Raceway influencer opportunity
+    type: webpage
+    url: https://www.battlemountainraceway.org/
+    tags: [influencer, raceway]
+  - name: Battle Mountain Chamber community partners
+    type: webpage
+    url: https://www.battlemountainchamber.com/
+    tags: [influencer, chamber]

@@ -1,0 +1,85 @@
+<!doctype html>
+<html>
+<body style="font-family: Arial, sans-serif; color:#222; background:#f6f6f6; margin:0; padding:0;">
+  <div style="max-width:980px; margin:0 auto; background:#ffffff; padding:22px;">
+    <h1 style="margin-bottom:4px;">{{ business_name }} Marketing Command Center — {{ run_date }}</h1>
+    <p style="margin-top:0;"><b>Scan window:</b> next {{ lookahead_days }} days</p>
+    <p><b>Weather snapshot:</b> {{ weather }}</p>
+
+    {% if no_events_message %}
+      <div style="border:1px solid #ddd; border-radius:12px; padding:18px; background:#fafafa;">
+        <h2 style="margin-top:0;">{{ no_events_message }}</h2>
+        <p>No strong, unsent event opportunities were found today. Use one of the slow-day revenue plays below.</p>
+      </div>
+    {% endif %}
+
+    {% for e in top_events %}
+    <div style="border:1px solid #ddd; border-radius:14px; padding:16px; margin:22px 0; background:#fff;">
+      <h2 style="margin:0 0 6px 0;">{{ loop.index }}. {{ e.title }}</h2>
+      <p><b>Date/time:</b> {{ e.local_time or 'Date/time TBA — verify manually' }}</p>
+      <p><b>Source:</b> <a href="{{ e.url }}">{{ e.source }}</a></p>
+      <p><b>Revenue score:</b> {{ e.score }}/100 — {{ e.why }}</p>
+      <p><b>Predicted revenue lift:</b> {{ e.revenue_lift }}</p>
+      <p><b>Recommended revenue play:</b> {{ e.recommendation }}</p>
+      <p><b>Conflict / stacking note:</b> {{ e.conflict_note }}</p>
+      <p><b>Weather angle:</b> {{ e.weather_play }}</p>
+      <p><b>Competitor alert:</b> {{ e.competitor_alert }}</p>
+      <p><b>Staffing forecast:</b> {{ e.staffing_forecast }}</p>
+      <p><b>Food purchasing forecast:</b> {{ e.purchasing_forecast }}</p>
+      <p><b>Community sponsorship angle:</b> {{ e.sponsorship_angle }}</p>
+      <p><b>Influencer / share partner angle:</b> {{ e.influencer_angle }}</p>
+
+      <h3>Poster for Facebook</h3>
+      {% if e.poster_cid %}
+        <img src="cid:{{ e.poster_cid }}" alt="Poster for {{ e.title }}" style="max-width:100%; border-radius:12px; border:1px solid #ccc;">
+      {% else %}
+        <p>Poster image unavailable.</p>
+      {% endif %}
+
+      <h3>Facebook post draft</h3>
+      <div style="white-space:pre-wrap; border-left:4px solid #d32626; padding:12px; background:#fafafa;">{{ e.facebook_post }}</div>
+
+      <h3>Instagram story / reel text</h3>
+      <div style="white-space:pre-wrap; border-left:4px solid #444; padding:12px; background:#fafafa;">{{ e.story_post }}</div>
+
+      <h3>TV screen copy</h3>
+      <div style="white-space:pre-wrap; border-left:4px solid #222; padding:12px; background:#fafafa;">{{ e.tv_screen_copy }}</div>
+
+      <h3>Canva / AI flyer prompt</h3>
+      <div style="white-space:pre-wrap; border-left:4px solid #222; padding:12px; background:#fafafa;">{{ e.flyer_prompt }}</div>
+
+      <h3>Owner SMS alert</h3>
+      <div style="white-space:pre-wrap; border-left:4px solid #0a7; padding:12px; background:#fafafa;">{{ e.sms_alert }}</div>
+    </div>
+    {% endfor %}
+
+    <div style="border:1px solid #ddd; border-radius:14px; padding:16px; margin:22px 0; background:#fff;">
+      <h2>Slow-Day Revenue Plays</h2>
+      {% for idea in slow_ideas %}
+        <h3>{{ idea.title }}</h3>
+        <div style="white-space:pre-wrap; border-left:4px solid #d32626; padding:12px; background:#fafafa;">{{ idea.post }}</div>
+      {% endfor %}
+    </div>
+
+    <div style="border:1px solid #ddd; border-radius:14px; padding:16px; margin:22px 0; background:#fff;">
+      <h2>Monthly Revenue Planner</h2>
+      <ul>
+      {% for item in monthly_planner %}
+        <li>{{ item }}</li>
+      {% endfor %}
+      </ul>
+    </div>
+
+    <div style="border:1px solid #ddd; border-radius:14px; padding:16px; margin:22px 0; background:#fff;">
+      <h2>Google Review Recovery</h2>
+      <p>{{ review.summary }}</p>
+      {% if review.link %}<p><a href="{{ review.link }}">Open review page</a></p>{% endif %}
+      <p><b>5-star response:</b> {{ review.five_star_template }}</p>
+      <p><b>Low-star response:</b> {{ review.low_star_template }}</p>
+    </div>
+
+    <hr>
+    <p style="font-size:12px;color:#666;">Generated automatically. Events already emailed are saved in data/sent_events.json and will not repeat in future daily emails. Verify final event details, staffing, inventory, and commercial licensing before streaming PPV/commercial sports.</p>
+  </div>
+</body>
+</html>

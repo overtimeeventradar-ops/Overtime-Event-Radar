@@ -1,0 +1,47 @@
+business:
+  name: Overtime Sports Bar & Grill
+  city: Battle Mountain
+  state: NV
+  timezone: America/Los_Angeles
+  latitude: 40.6421
+  longitude: -116.9343
+  tone: high-energy, local-pride, family-friendly before 9pm, sports-bar energy after 9pm
+
+scan:
+  lookahead_days: 14
+  max_events_per_email: 20
+  min_score_to_email: 35
+  include_undated_leads: false
+
+revenue_weights:
+  local_event: 25
+  raceway: 35
+  school_or_family: 18
+  ufc_or_boxing: 40
+  major_sports: 24
+  prime_time: 18
+  weekend: 20
+  bad_weather: 12
+  competing_event_penalty: -18
+
+operations:
+  average_ticket_food: 18
+  average_ticket_bar: 16
+  low_lift_min: 300
+  medium_lift_min: 800
+  high_lift_min: 2000
+  very_high_lift_min: 5000
+  enable_sms_alerts: false
+  sms_min_score: 85
+
+email:
+  subject_prefix: Overtime Revenue Radar
+
+marketing:
+  default_specials:
+    ufc: Wings + beer bucket + late night slots promo
+    raceway: Raceway afterparty burgers, wings, cold beer
+    family: Early dinner family special
+    slow_day: Locals night, trivia, taco tournament, slots promo
+  review_links:
+    google_business_profile: "https://www.google.com/search?q=Overtime+Sports+Bar+%26+Grill+Battle+Mountain+NV+reviews"
